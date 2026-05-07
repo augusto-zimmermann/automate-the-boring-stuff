@@ -1,8 +1,10 @@
 import logging
+
+#logging.disable(logging.CRITICAL) # Disable specific levels of logging, leave close to import
+
 # You can pass a filename to basicConfig to write the log to a file, or leave it empty to show it in the shell
 logging.basicConfig(filename='myProgramLog.txt', level=logging.DEBUG, format=' %(asctime)s - %(levelname)s - %(message)s')  
 logging.debug('Start of program')
-#logging.disable(logging.CRITICAL) # Disable specific levels of logging, leave close to import
 
 def factorial(n):
     logging.debug('Start of factorial(' + str(n) + ')')
