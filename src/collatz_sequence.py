@@ -1,3 +1,5 @@
+import sys, time
+
 def collatz(number):
     if number % 2 == 0:
         ret_value = number // 2
@@ -6,8 +8,15 @@ def collatz(number):
     print(ret_value)
     return ret_value
 
-print("Enter number")
-usr_input = int(input(">"))
-
-while collatz(usr_input) != 1:
-    usr_input = collatz(usr_input)
+while True:
+    try:
+        print("Enter number:")
+        usr_input = int(input(">"))
+        while collatz(usr_input) != 1:
+            usr_input = collatz(usr_input)
+        break
+    except ValueError:
+        print("Try with a number")
+        time.sleep(1)
+    except KeyboardInterrupt:
+        sys.exit()
