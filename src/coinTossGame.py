@@ -1,18 +1,22 @@
 import random
 
-guess = ''
-
-while guess not in ('heads', 'tails'):
-    print('Guess the coin toss! Enter heads or tails:')
-    guess = input()
+print('Guess the coin toss! Enter heads or tails:')
 
 toss = random.randint(0, 1) # 0 is tails, 1 is heads
-if toss == guess:
-    print('You got it!')
-else:
-    print('Nope! Guess again!')
-    guess = input()
-    if toss == guess:
-        print('You got it!')
-    else:
-        print('Nope. You are really bad at this game.')
+guess = int(input('>'))
+
+while True:
+    try:
+        if toss == guess:
+            print('You got it!')
+            break
+        else:
+            print('Nope! Guess again!')
+            guess = int(input('>'))
+            if toss == guess:
+                print('You got it!')
+            else:
+                print('Nope. You are really bad at this game.')
+            break
+    except:
+        ValueError('Put either 0 or 1') # Does not work for whatever reason, debugging (lol) needed
