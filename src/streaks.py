@@ -21,12 +21,31 @@
 #  You can start with the following template:
 import random
 
-number_of_streaks = 1
+number_of_streaks = 0
 
-#for experiment_number in range(10000): # Run 100,000 experiments total.
-    # Code that creates a list of 100 'heads' or 'tails' values
+for experiment_number in range(10000):
+    # 1. Code that creates a list of 100 'heads' or 'tails' values
+    coin_flips = []
+    for i in range(100):
+        if random.randint(0, 1) == 0:
+            coin_flips.append('H')
+        else:
+            coin_flips.append('T')
 
-    # Code that checks if there is a streak of 6 heads or tails in a row
+    # 2. Code that checks if there is a streak of 6 heads or tails in a row
+    streak_found = False
+    # We only check up to index 94 because a 6-item slice starting at 94 goes to 100
+    for i in range(100 - 5):
+        # Slice of 6 elements
+        slice_to_check = coin_flips[i:i + 6]
+        
+        if slice_to_check == ['H', 'H', 'H', 'H', 'H', 'H'] or slice_to_check == ['T', 'T', 'T', 'T', 'T', 'T']:
+            streak_found = True
+            break # We found a streak in this experiment, no need to keep checking this list!
+
+    # If a streak was found, increment our counter
+    if streak_found:
+        number_of_streaks += 1
 
 print('Chance of streak: %s%%' % (number_of_streaks / 100))
 
