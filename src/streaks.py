@@ -22,6 +22,8 @@
 import random
 
 number_of_streaks = 0
+streak = 6
+
 
 for experiment_number in range(10000):
     # 1. Code that creates a list of 100 'heads' or 'tails' values
@@ -32,12 +34,12 @@ for experiment_number in range(10000):
         else:
             coin_flips.append('T')
 
-    # 2. Code that checks if there is a streak of 6 heads or tails in a row
+    # 2. Code that checks if there is a streak of heads or tails in a row
     streak_found = False
-    # We only check up to index 94 because a 6-item slice starting at 94 goes to 100
-    for i in range(100 - 5):
+    
+    for i in range(100):
         # Slice of 6 elements
-        slice_to_check = coin_flips[i:i + 6]
+        slice_to_check = coin_flips[i:i + streak]
         
         if slice_to_check == ['H', 'H', 'H', 'H', 'H', 'H'] or slice_to_check == ['T', 'T', 'T', 'T', 'T', 'T']:
             streak_found = True
@@ -47,7 +49,7 @@ for experiment_number in range(10000):
     if streak_found:
         number_of_streaks += 1
 
-print('Chance of streak: %s%%' % (number_of_streaks / 100))
+print(f'Chance of streak when flipping a coin {streak} times: ' , (number_of_streaks/100))
 
 #  Of course, this is only an estimate, but 10,000 is a decent sample size.
 #  Some knowledge of mathematics could give you the exact answer and save
