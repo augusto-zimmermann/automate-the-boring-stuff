@@ -1,0 +1,7 @@
+[project]
+name = "automate-the-boring-stuff"
+version = "0.1.0"
+description = "Exercises and projects from Automate the Boring Stuff with Python, 3rd Edition"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
